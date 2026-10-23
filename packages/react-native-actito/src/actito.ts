@@ -35,8 +35,16 @@ const NativeModule = ActitoModule
       }
     );
 
+type ActitoEventDefinitions = {
+  'com.actito.ready': [ActitoApplication];
+  'com.actito.unlaunched': [];
+  'com.actito.device_registered': [ActitoDevice];
+  'com.actito.url_opened': [string];
+};
+
 export class Actito {
-  private static readonly eventEmitter = new NativeEventEmitter(NativeModule);
+  private static readonly eventEmitter =
+    new NativeEventEmitter<ActitoEventDefinitions>(NativeModule);
   private static readonly deviceModule = new ActitoDeviceModule();
   private static readonly eventsModule = new ActitoEventsModule();
 

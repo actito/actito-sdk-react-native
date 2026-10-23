@@ -19,7 +19,22 @@ def isNewArchitectureEnabled() {
 }
 
 apply plugin: "com.android.library"
-apply plugin: "kotlin-android"
+
+// AGP 9+ compiles Kotlin with its built-in Kotlin support, enabled by default.
+// Apply the Kotlin Android plugin only on AGP < 9, or when the app opted out with android.builtInKotlin=false.
+def shouldApplyKotlinAndroidPlugin() {
+  def agpMajorVersion = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
+  if (agpMajorVersion < 9) {
+    return true
+  }
+
+  def builtInKotlin = providers.gradleProperty("android.builtInKotlin").orNull
+  return builtInKotlin != null && !builtInKotlin.toBoolean()
+}
+
+if (shouldApplyKotlinAndroidPlugin()) {
+  apply plugin: "kotlin-android"
+}
 
 if (isNewArchitectureEnabled()) {
   apply plugin: "com.facebook.react"
@@ -62,25 +77,24 @@ android {
     targetCompatibility JavaVersion.VERSION_1_8
   }
 
-  kotlinOptions {
-    freeCompilerArgs += [
-      '-Xexplicit-api=strict',
-      '-Xopt-in=com.actito.InternalActitoApi',
-    ]
-  }
-
   sourceSets {
     main {
+      // Kotlin sources must be registered as Kotlin directories so that AGP 9 built-in Kotlin compiles them.
       if (isNewArchitectureEnabled()) {
-        java.srcDirs += [
-          "src/newarch",
-          // This is needed to build Kotlin project with NewArch enabled
-          "${project.buildDir}/generated/source/codegen/java"
-        ]
+        kotlin.srcDirs += ["src/newarch"]
+        // This is needed to build Kotlin project with NewArch enabled (generated Java specs)
+        java.srcDirs += ["${project.buildDir}/generated/source/codegen/java"]
       } else {
-        java.srcDirs += ["src/oldarch"]
+        kotlin.srcDirs += ["src/oldarch"]
       }
     }
+  }
+}
+
+kotlin {
+  compilerOptions {
+    freeCompilerArgs.add('-Xexplicit-api=strict')
+    optIn.add('com.actito.InternalActitoApi')
   }
 }
 

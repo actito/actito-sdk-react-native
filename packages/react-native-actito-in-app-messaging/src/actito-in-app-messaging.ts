@@ -33,8 +33,28 @@ const NativeModule = ActitoInAppMessagingModule
       }
     );
 
+type ActitoInAppMessagingEventDefinitions = {
+  'com.actito.iam.message_presented': [ActitoInAppMessage];
+  'com.actito.iam.message_finished_presenting': [ActitoInAppMessage];
+  'com.actito.iam.message_failed_to_present': [ActitoInAppMessage];
+  'com.actito.iam.action_executed': [
+    {
+      readonly message: ActitoInAppMessage;
+      readonly action: ActitoInAppMessageAction;
+    },
+  ];
+  'com.actito.iam.action_failed_to_execute': [
+    {
+      readonly message: ActitoInAppMessage;
+      readonly action: ActitoInAppMessageAction;
+      readonly error?: string | null;
+    },
+  ];
+};
+
 export class ActitoInAppMessaging {
-  private static readonly eventEmitter = new NativeEventEmitter(NativeModule);
+  private static readonly eventEmitter =
+    new NativeEventEmitter<ActitoInAppMessagingEventDefinitions>(NativeModule);
 
   //
   // Methods
