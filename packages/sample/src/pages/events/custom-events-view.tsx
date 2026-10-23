@@ -6,10 +6,10 @@ import {
   ScrollView,
   TextInput,
 } from 'react-native';
+import { Checkbox } from 'react-native-paper';
 import Card from '../../components/card-view';
 import { mainStyles } from '../../styles/styles';
 import { Actito } from 'react-native-actito';
-import CheckBox from '@react-native-community/checkbox';
 import { useSnackbarContext } from '../../contexts/snackbar';
 
 export const CustomEventView = () => {
@@ -50,7 +50,7 @@ export const CustomEventView = () => {
   }
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled">
+    <ScrollView keyboardShouldPersistTaps={'handled'}>
       <View style={mainStyles.main_view_container}>
         <View style={mainStyles.section_title_row} />
 
@@ -76,13 +76,14 @@ export const CustomEventView = () => {
         </Card>
 
         <View style={mainStyles.check_box_row}>
-          <CheckBox
+          <Checkbox.Item
+            label={'Include data fields'}
+            position={'leading'}
+            mode={'android'}
             style={mainStyles.checkBox}
-            value={shouldIncludeDataFields}
-            onValueChange={setShouldIncludeDataFields}
+            status={shouldIncludeDataFields ? 'checked' : 'unchecked'}
+            onPress={() => setShouldIncludeDataFields((value) => !value)}
           />
-
-          <Text>Include data fields</Text>
         </View>
       </View>
     </ScrollView>

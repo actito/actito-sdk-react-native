@@ -1,17 +1,7 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 
-const Card = (props: {
-  children:
-    | string
-    | number
-    | boolean
-    | React.ReactElement<any, string | React.JSXElementConstructor<any>>
-    | React.ReactFragment
-    | React.ReactPortal
-    | null
-    | undefined;
-}) => {
+const Card = (props: { children: React.ReactNode }) => {
   return <View style={{ ...styles.card }}>{props.children}</View>;
 };
 const styles = StyleSheet.create({
