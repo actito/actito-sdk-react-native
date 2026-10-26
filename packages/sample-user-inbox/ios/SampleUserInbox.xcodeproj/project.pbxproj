@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		1FEEE3581D8D151C7A5475F0 /* libPods-SampleUserInbox.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 7C7EFE0A8379109B9EBCE2B8 /* libPods-SampleUserInbox.a */; };
+		6A3E223EE7394F97B1EA3BDD /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE8DB7AFBB840CCA7FA222F /* SceneDelegate.swift */; };
 		74D274607F11C14B389BCD3A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 700CA873BA38AD8D36579994 /* PrivacyInfo.xcprivacy */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		E5A2EA022E71C95C000CA018 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A2EA012E71C95C000CA018 /* AppDelegate.swift */; };
@@ -21,6 +22,7 @@
 		13B07F961A680F5B00A75B9A /* SampleUserInbox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SampleUserInbox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1DE8DB7AFBB840CCA7FA222F /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		700CA873BA38AD8D36579994 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		7C7EFE0A8379109B9EBCE2B8 /* libPods-SampleUserInbox.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-SampleUserInbox.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -53,6 +55,7 @@
 				E5A593E82EA00FC500B5EF7B /* ActitoOptions.plist */,
 				E5A593E92EA00FC500B5EF7B /* ActitoServices.plist */,
 				E5A2EA012E71C95C000CA018 /* AppDelegate.swift */,
+				1DE8DB7AFBB840CCA7FA222F /* SceneDelegate.swift */,
 				F28B88C4278DD95E00549CA3 /* SampleUserInbox.entitlements */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
@@ -206,13 +209,15 @@
 			files = (
 			);
 			inputPaths = (
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/.xcode.env",
 			);
 			name = "Bundle React Native code and images";
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\n\nexport NODE_BINARY=node\n../../../node_modules/react-native/scripts/react-native-xcode.sh\n";
+			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"\\\"$WITH_ENVIRONMENT\\\" \\\"$REACT_NATIVE_XCODE\\\"\"\n";
 		};
 		57B2E1BC7216F91308805BFA /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -261,6 +266,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E5A2EA022E71C95C000CA018 /* AppDelegate.swift in Sources */,
+				6A3E223EE7394F97B1EA3BDD /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

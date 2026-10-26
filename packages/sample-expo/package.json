@@ -46,7 +46,7 @@
     "react-native-actito-push-ui": "^5.0.0",
     "react-native-gesture-handler": "~3.3.0",
     "react-native-paper": "^5.12.5",
-    "react-native-permissions": "^5.2.5",
+    "react-native-permissions": "^5.6.3",
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.10.1",
     "react-native-screens": "~4.30.0",

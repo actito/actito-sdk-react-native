@@ -1644,7 +1644,7 @@ PODS:
     - ReactNativeDependencies
     - Yoga
   - react-native-vector-icons-material-design-icons (13.1.5)
-  - react-native-vector-icons-material-icons (13.1.2)
+  - react-native-vector-icons-material-icons (13.1.5)
   - React-NativeModulesApple (0.88.0):
     - hermes-engine
     - React-bridging
@@ -2037,7 +2037,7 @@ PODS:
     - React-utils (= 0.88.0)
     - ReactNativeDependencies
   - ReactNativeDependencies (0.88.0)
-  - RNPermissions (5.6.0):
+  - RNPermissions (5.6.3):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2480,7 +2480,7 @@ SPEC CHECKSUMS:
   react-native-actito-push-ui: 0d183fa8ff2d8fabbb66c1cb688cfbf337f1c145
   react-native-safe-area-context: b1c9f15a36e597e9cef4c5526e209ef2645bc2e0
   react-native-vector-icons-material-design-icons: 8d696a2371e2bd5bb5254370c33b5ffbc503e840
-  react-native-vector-icons-material-icons: bc2d8d3847160ef62b3f66c671bcdcd50d362474
+  react-native-vector-icons-material-icons: eaf368e397065aac2cc5a69aeb948c835e186101
   React-NativeModulesApple: 52f3def085f129de1307e3eb78e26729ff70f421
   React-networking: 1e6441349ac72bfd4f7a79c300c3dd76993a7058
   React-oscompat: e64123dd8199f9e99cede19fa542c3da3445481e
@@ -2518,7 +2518,7 @@ SPEC CHECKSUMS:
   ReactCodegen: 6b0a01dfedf4d3949c11b9ed9ca17f1407c8b70a
   ReactCommon: 145a14b942b19fc2fe38927f261955ada56978aa
   ReactNativeDependencies: d3b7423ba1e52525e42085c8470109abde583d2e
-  RNPermissions: f62205ed71f4696a9caa507141d52dfb1642c24c
+  RNPermissions: 42a105d45ea4e78335c1874f981f8552be61a625
   RNScreens: 6d0d3b7819284dbf9f222899eb819f069fce4b8b
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
