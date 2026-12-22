@@ -31,7 +31,7 @@ public class ActitoPlugin: NSObject {
 
         if !eventQueue.isEmpty {
             logger.debug("Processing event queue with \(eventQueue.count) items.")
-            eventQueue.forEach { delegate?.broadcastEvent(name: $0.name, body: $0.payload)}
+            eventQueue.forEach { delegate?.broadcastEvent(name: $0.name, body: $0.payload) }
             eventQueue.removeAll()
         }
     }
@@ -418,8 +418,44 @@ extension ActitoPlugin: ActitoDelegate {
     }
 }
 
+// Kept for apps that have not yet adopted UIScene.
 extension ActitoPlugin: ActitoAppDelegateInterceptor {
-    public func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any]) -> Bool {
+    public func application(_: UIApplication, open url: URL, options _: [UIApplication.OpenURLOptionsKey: Any]) -> Bool {
+        return handleOpenedUrl(url)
+    }
+
+    public func application(_: UIApplication, continue userActivity: NSUserActivity, restorationHandler _: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
+        return handleContinuedUserActivity(userActivity)
+    }
+}
+
+public extension ActitoPlugin {
+    @objc(scene:openURLContexts:)
+    static func scene(_: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        for context in URLContexts {
+            _ = shared.handleOpenedUrl(context.url)
+        }
+    }
+
+    @objc(scene:continueUserActivity:)
+    static func scene(_: UIScene, continue userActivity: NSUserActivity) {
+        _ = shared.handleContinuedUserActivity(userActivity)
+    }
+
+    @objc(scene:willConnectToSession:options:)
+    static func scene(_: UIScene, willConnectTo _: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        if let url = connectionOptions.urlContexts.first?.url, shared.handleOpenedUrl(url) {
+            return
+        }
+
+        if let userActivity = connectionOptions.userActivities.first {
+            _ = shared.handleContinuedUserActivity(userActivity)
+        }
+    }
+}
+
+extension ActitoPlugin {
+    private func handleOpenedUrl(_ url: URL) -> Bool {
         if Actito.shared.handleTestDeviceUrl(url) {
             return true
         }
@@ -432,7 +468,7 @@ extension ActitoPlugin: ActitoAppDelegateInterceptor {
         return false
     }
 
-    public func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
+    private func handleContinuedUserActivity(_ userActivity: NSUserActivity) -> Bool {
         guard let url = userActivity.webpageURL else {
             return false
         }
