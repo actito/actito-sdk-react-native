@@ -8,7 +8,6 @@ import React, {
 } from 'react';
 import { Snackbar } from 'react-native-paper';
 import { snackbarStyles } from '../styles/styles-snackbar';
-import { ViewStyle } from 'react-native';
 
 const SnackbarContext = createContext<SnackbarContextProps | undefined>(
   undefined
@@ -56,7 +55,7 @@ export function SnackbarProvider({ children }: SnackbarProviderProps) {
     [currentSnackbar, snackbarQueue]
   );
 
-  function getSnackbarStyle(snackbar: Snackbar): ViewStyle {
+  function getSnackbarStyle(snackbar: Snackbar) {
     switch (snackbar.type) {
       case 'success':
         return snackbarStyles.success;

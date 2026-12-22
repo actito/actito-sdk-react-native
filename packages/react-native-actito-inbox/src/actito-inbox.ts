@@ -31,8 +31,14 @@ const NativeModule = ActitoInboxModule
       }
     );
 
+type ActitoInboxEventDefinitions = {
+  'com.actito.inbox.inbox_updated': [ActitoInboxItem[]];
+  'com.actito.inbox.badge_updated': [number];
+};
+
 export class ActitoInbox {
-  private static readonly eventEmitter = new NativeEventEmitter(NativeModule);
+  private static readonly eventEmitter =
+    new NativeEventEmitter<ActitoInboxEventDefinitions>(NativeModule);
 
   //
   // Methods

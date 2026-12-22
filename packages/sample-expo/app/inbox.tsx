@@ -16,7 +16,7 @@ import { InboxItem } from '@/components/inbox/inbox-item';
 import { inboxStyles } from '@/styles/styles-inbox';
 import { useNavigation } from 'expo-router';
 import MaterialIcons from '@react-native-vector-icons/material-icons';
-import { HeaderButton } from 'expo-router/build/react-navigation';
+import { HeaderButton } from 'expo-router/react-navigation';
 
 export default function InboxScreen() {
   const { addSnackbarInfoMessage } = useSnackbarContext();

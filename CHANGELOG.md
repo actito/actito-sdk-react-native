@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## Upcoming release
+
+- Add UIScene support
+
+**Important notice:** React Native apps adopting the UIScene life cycle and using `Actito.onUrlOpened()` need to forward the scene events to the SDK.
+Add the following calls to your `SceneDelegate`. Expo apps using the default `ExpoAppSceneDelegate` don't need any changes, as the SDK handles it for you.
+
+```swift
+import react_native_actito
+
+func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+  // ...
+  ActitoPlugin.scene(scene, willConnectTo: session, options: connectionOptions)
+}
+
+func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+  // ...
+  ActitoPlugin.scene(scene, openURLContexts: URLContexts)
+}
+
+func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+  // ...
+  ActitoPlugin.scene(scene, continue: userActivity)
+}
+```
+
 ## 5.3.0
 
 - Bump minimum deployment target to iOS 15 for XCode 27 compatibility

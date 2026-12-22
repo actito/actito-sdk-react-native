@@ -35,8 +35,22 @@ const NativeModule = ActitoGeoModule
       }
     );
 
+type ActitoGeoEventDefinitions = {
+  'com.actito.geo.location_updated': [ActitoLocation];
+  'com.actito.geo.region_entered': [ActitoRegion];
+  'com.actito.geo.region_exited': [ActitoRegion];
+  'com.actito.geo.beacon_entered': [ActitoBeacon];
+  'com.actito.geo.beacon_exited': [ActitoBeacon];
+  'com.actito.geo.beacons_ranged': [
+    { region: ActitoRegion; beacons: ActitoBeacon[] },
+  ];
+  'com.actito.geo.visit': [ActitoVisit];
+  'com.actito.geo.heading_updated': [ActitoHeading];
+};
+
 export class ActitoGeo {
-  private static readonly eventEmitter = new NativeEventEmitter(NativeModule);
+  private static readonly eventEmitter =
+    new NativeEventEmitter<ActitoGeoEventDefinitions>(NativeModule);
 
   //
   // Methods

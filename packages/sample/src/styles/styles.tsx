@@ -39,7 +39,7 @@ export const mainStyles = StyleSheet.create({
   },
 
   checkBox: {
-    marginHorizontal: 12,
+    paddingHorizontal: 0,
   },
 
   button: {

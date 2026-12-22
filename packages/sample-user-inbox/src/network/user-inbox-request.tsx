@@ -23,7 +23,6 @@ export async function getUserInboxResponse(token: string): Promise<string> {
   const response = await fetch(fetchInboxUrl, {
     method: 'GET',
     headers: myHeaders,
-    redirect: 'follow',
   });
 
   if (!isValidResponse(response.status)) {
@@ -58,7 +57,6 @@ async function registerDevice(token: string, method: 'PUT' | 'DELETE') {
   const response = await fetch(`${registerDeviceUrl}/${device.id}`, {
     method: method,
     headers: myHeaders,
-    redirect: 'follow',
   });
 
   if (!isValidResponse(response.status)) {

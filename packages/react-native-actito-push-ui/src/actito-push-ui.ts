@@ -33,8 +33,42 @@ const NativeModule = ActitoPushUIModule
       }
     );
 
+type ActitoPushUIEventDefinitions = {
+  'com.actito.push.ui.notification_will_present': [ActitoNotification];
+  'com.actito.push.ui.notification_presented': [ActitoNotification];
+  'com.actito.push.ui.notification_finished_presenting': [ActitoNotification];
+  'com.actito.push.ui.notification_failed_to_present': [ActitoNotification];
+  'com.actito.push.ui.notification_url_clicked': [
+    { notification: ActitoNotification; url: string },
+  ];
+  'com.actito.push.ui.action_will_execute': [
+    { notification: ActitoNotification; action: ActitoNotificationAction },
+  ];
+  'com.actito.push.ui.action_executed': [
+    { notification: ActitoNotification; action: ActitoNotificationAction },
+  ];
+  'com.actito.push.ui.action_not_executed': [
+    { notification: ActitoNotification; action: ActitoNotificationAction },
+  ];
+  'com.actito.push.ui.action_failed_to_execute': [
+    {
+      notification: ActitoNotification;
+      action: ActitoNotificationAction;
+      error?: string;
+    },
+  ];
+  'com.actito.push.ui.custom_action_received': [
+    {
+      notification: ActitoNotification;
+      action: ActitoNotificationAction;
+      url: string;
+    },
+  ];
+};
+
 export class ActitoPushUI {
-  private static readonly eventEmitter = new NativeEventEmitter(NativeModule);
+  private static readonly eventEmitter =
+    new NativeEventEmitter<ActitoPushUIEventDefinitions>(NativeModule);
 
   //
   // Methods

@@ -40,8 +40,40 @@ const NativeModule = ActitoPushModule
       }
     );
 
+type ActitoPushEventDefinitions = {
+  'com.actito.push.notification_info_received': [
+    {
+      notification: ActitoNotification;
+      deliveryMechanism: ActitoNotificationDeliveryMechanism;
+    },
+  ];
+  'com.actito.push.system_notification_received': [ActitoSystemNotification];
+  'com.actito.push.unknown_notification_received': [Record<string, any>];
+  'com.actito.push.notification_opened': [ActitoNotification];
+  'com.actito.push.unknown_notification_opened': [Record<string, any>];
+  'com.actito.push.notification_action_opened': [
+    { notification: ActitoNotification; action: ActitoNotificationAction },
+  ];
+  'com.actito.push.unknown_notification_action_opened': [
+    {
+      notification: Record<string, any>;
+      action: string;
+      responseText: string | null;
+    },
+  ];
+  'com.actito.push.notification_settings_changed': [boolean];
+  // May arrive without a value (iOS calls the listener with no argument, Android with null).
+  // RN's event map can't express that; the public callback accepts it.
+  'com.actito.push.subscription_changed': [ActitoPushSubscription];
+  // May arrive without a value (iOS calls the listener with no argument, Android with null).
+  // RN's event map can't express that; the public callback accepts it.
+  'com.actito.push.should_open_notification_settings': [ActitoNotification];
+  'com.actito.push.failed_to_register_for_remote_notifications': [string];
+};
+
 export class ActitoPush {
-  private static readonly eventEmitter = new NativeEventEmitter(NativeModule);
+  private static readonly eventEmitter =
+    new NativeEventEmitter<ActitoPushEventDefinitions>(NativeModule);
 
   //
   // Methods
